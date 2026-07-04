@@ -1,0 +1,10 @@
+# Ansible  files
+*.retry
+
+__pycache__/
+
+# Private keys
+*.pem
+*.key
+
+.vscode/

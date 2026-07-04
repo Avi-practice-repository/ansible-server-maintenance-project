@@ -1,0 +1,52 @@
+Server Maintenance Automation Report
+====================================
+
+Server IP: 3.109.56.20
+
+Uptime Before Restart:
+ 19:06:09 up 9 min,  2 users,  load average: 0.15, 0.03, 0.01
+
+Date and Time Before Restart:
+Sat Jul  4 19:06:16 UTC 2026
+
+Disk Usage Before Restart:
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        7.6G  3.5G  4.2G  46% /
+tmpfs            457M     0  457M   0% /dev/shm
+tmpfs            183M  892K  182M   1% /run
+tmpfs            5.0M     0  5.0M   0% /run/lock
+efivarfs         128K  3.3K  120K   3% /sys/firmware/efi/efivars
+/dev/nvme0n1p15  105M  6.1M   99M   6% /boot/efi
+tmpfs             92M  4.0K   92M   1% /run/user/1000
+
+Memory Usage Before Restart:
+               total        used        free      shared  buff/cache   available
+Mem:           913Mi       230Mi       290Mi       2.0Mi       392Mi       524Mi
+Swap:             0B          0B          0B
+
+Uptime After Restart:
+ 19:06:52 up 0 min,  2 users,  load average: 0.22, 0.05, 0.02
+
+Date and Time After Restart:
+Sat Jul  4 19:06:59 UTC 2026
+
+Disk Usage After Restart:
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        7.6G  3.5G  4.2G  46% /
+tmpfs            457M     0  457M   0% /dev/shm
+tmpfs            183M  904K  182M   1% /run
+tmpfs            5.0M     0  5.0M   0% /run/lock
+efivarfs         128K  3.3K  120K   3% /sys/firmware/efi/efivars
+/dev/nvme0n1p15  105M  6.1M   99M   6% /boot/efi
+tmpfs             92M  4.0K   92M   1% /run/user/1000
+
+Memory Usage After Restart:
+               total        used        free      shared  buff/cache   available
+Mem:           913Mi       239Mi       294Mi       2.0Mi       379Mi       516Mi
+Swap:             0B          0B          0B
+
+SSH Service Status After Restart:
+active
+
+Final Status:
+Server restart and maintenance check completed successfully.

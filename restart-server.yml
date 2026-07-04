@@ -1,0 +1,125 @@
+---
+- name: Restart server using Ansible
+  hosts: servers
+  become: yes
+
+  tasks:
+    - name: Check server uptime before restart
+      command: uptime
+      register: uptime_before
+
+    - name: Show uptime before restart
+      debug:
+        msg: "Server uptime before restart: {{ uptime_before.stdout }}"
+
+    - name: Check disk usage before restart
+      command: df -h
+      register: disk_before
+
+    - name: Show disk usage before restart
+      debug:
+        msg: "{{ disk_before.stdout_lines }}"
+
+    - name: Check memory usage before restart
+      command: free -h
+      register: memory_before
+
+    - name: Show memory usage before restart
+      debug:
+        msg: "{{ memory_before.stdout_lines }}"
+
+    - name: Check current date and time before restart
+      command: date
+      register: date_before
+
+    - name: Show date and time before restart
+      debug:
+        msg: "Before restart time: {{ date_before.stdout }}"
+
+    - name: Restart the server
+      reboot:
+        reboot_timeout: 300
+
+    - name: Wait for server to come back online
+      wait_for_connection:
+        timeout: 300
+
+    - name: Check server uptime after restart
+      command: uptime
+      register: uptime_after
+
+    - name: Show uptime after restart
+      debug:
+        msg: "Server uptime after restart: {{ uptime_after.stdout }}"
+    - name: Check disk usage after restart
+      command: df -h
+      register: disk_after
+
+    - name: Show disk usage after restart
+      debug:
+        msg: "{{ disk_after.stdout_lines }}"
+
+    - name: Check memory usage after restart
+      command: free -h
+      register: memory_after
+
+    - name: Show memory usage after restart
+      debug:
+        msg: "{{ memory_after.stdout_lines }}"
+
+    - name: Check current date and time after restart
+      command: date
+      register: date_after
+
+    - name: Show date and time after restart
+      debug:
+        msg: "After restart time: {{ date_after.stdout }}"
+    
+    - name: Check SSH service status after restart
+      command: systemctl is-active ssh
+      register: ssh_status
+
+    - name: Show SSH service status
+      debug:
+        msg: "SSH service status after restart: {{ ssh_status.stdout }}"
+    
+    - name: Create server restart report
+      copy:
+        dest: "./server_restart_report.txt"
+        content: |
+          Server Maintenance Automation Report
+          ====================================
+
+          Server IP: {{ inventory_hostname }}
+
+          Uptime Before Restart:
+          {{ uptime_before.stdout }}
+
+          Date and Time Before Restart:
+          {{ date_before.stdout }}
+
+          Disk Usage Before Restart:
+          {{ disk_before.stdout }}
+
+          Memory Usage Before Restart:
+          {{ memory_before.stdout }}
+
+          Uptime After Restart:
+          {{ uptime_after.stdout }}
+
+          Date and Time After Restart:
+          {{ date_after.stdout }}
+
+          Disk Usage After Restart:
+          {{ disk_after.stdout }}
+
+          Memory Usage After Restart:
+          {{ memory_after.stdout }}
+
+          SSH Service Status After Restart:
+          {{ ssh_status.stdout }}
+
+          Final Status:
+          Server restart and maintenance check completed successfully.
+      delegate_to: localhost
+      become: no
